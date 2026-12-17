@@ -1,103 +1,232 @@
+
 ---
 import LetterGlitch from "../React/LetterGlitch.tsx";
 import LogoWall from "../components/logoWall.astro";
 import SkillsList from "../React/SkillsList.tsx";
+import Experience from "../components/experience.astro";
 ---
 
 <section class="text-[var(--white)] mt-12 md:mt-0" id="home">
-  <div class="max-w-5xl mx-auto space-y-8 md:py-36 pb-14">
+  <div class="w-full max-w-[1400px] mx-auto space-y-6 pt-0 pb-5 md:pt-36 md:pb-5">
+
+    <!-- HERO -->
     <div class="text-left space-y-4">
-      <p class="text-md md:text-lg text-[var(--white-icon)] shiny-white">
+      <p class="text-base md:text-lg font-medium text-[var(--white-icon)] shiny-white">
         Hi, I'm Ahmer Bin Faheem
       </p>
-      <div
-        class="flex flex-col lg:flex-row lg:items-center space-y-4 lg:space-y-0 lg:space-x-8 md:gap-4"
-      >
-        <h1
-          class="text-[var(--white)] text-5xl md:text-6xl font-medium text-pretty leading-none"
-        >
-          Software <br /> Engineer
+
+      <div class="flex flex-col lg:flex-row lg:items-center space-y-4 lg:space-y-0 lg:space-x-8 md:gap-4">
+        <h1 class="text-[var(--white)] text-5xl md:text-6xl font-extrabold tracking-tight text-pretty leading-[0.95]">
+          Game <br /> Developer
         </h1>
-        <p class="text-md md:text-2xl text-[var(--white-icon)]">
+
+        <p class="text-base md:text-xl lg:text-2xl font-medium leading-relaxed text-[var(--white-icon)] max-w-2xl">
           Building immersive gameplay experiences with Unity, combining robust systems,
-          engaging mechanics, and optimized <span class="text-[var(--sec)] shiny-sec"
-            >gameplay</span
-          >.
+          engaging mechanics, and optimized
+          <span class="text-[var(--sec)] shiny-sec font-semibold"> gameplay</span>.
         </p>
       </div>
-      <div class="flex justify-start gap-2 pt-3 md:pt-6">
+
+      <!-- SOCIAL LINKS & RESUME -->
+      <div class="flex flex-wrap items-center justify-start gap-2 pt-3 md:pt-6">
+
         <a
           target="_blank"
-          href="https://github.com"
+          rel="noopener noreferrer"
+          href="https://github.com/AhmerCodeClutch"
           aria-label="GitHub"
-          class="text-[var(--white-icon)] hover:text-white transition duration-300 ease-in-out border border-1 border-[var(--white-icon-tr)] p-3 rounded-xl bg-[#1414149c] hover:bg-[var(--white-icon-tr)]"
+          class="text-[var(--white-icon)] hover:text-white transition duration-300 ease-in-out border border-[var(--white-icon-tr)] p-3 rounded-xl bg-[#1414149c] hover:bg-[var(--white-icon-tr)]"
         >
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            viewBox="0 0 24 24"
-            fill="currentColor"
-            class="size-8"
-          >
-            <path
-              d="M12.001 2C6.47598 2 2.00098 6.475 2.00098 12C2.00098 16.425 4.86348 20.1625 8.83848 21.4875C9.33848 21.575 9.52598 21.275 9.52598 21.0125C9.52598 20.775 9.51348 19.9875 9.51348 19.15C7.00098 19.6125 6.35098 18.5375 6.15098 17.975C6.03848 17.6875 5.55098 16.8 5.12598 16.5625C4.77598 16.375 4.27598 15.9125 5.11348 15.9C5.90098 15.8875 6.46348 16.625 6.65098 16.925C7.55098 18.4375 8.98848 18.0125 9.56348 17.75C9.65098 17.1 9.91348 16.6625 10.201 16.4125C7.97598 16.1625 5.65098 15.3 5.65098 11.475C5.65098 10.3875 6.03848 9.4875 6.67598 8.7875C6.57598 8.5375 6.22598 7.5125 6.77598 6.1375C6.77598 6.1375 7.61348 5.875 9.52598 7.1625C10.326 6.9375 11.176 6.825 12.026 6.825C12.876 6.825 13.726 6.9375 14.526 7.1625C16.4385 5.8625 17.276 6.1375 17.276 6.1375C17.826 7.5125 17.476 8.5375 17.376 8.7875C18.0135 9.4875 18.401 10.375 18.401 11.475C18.401 15.3125 16.0635 16.1625 13.8385 16.4125C14.201 16.725 14.5135 17.325 14.5135 18.2625C14.5135 19.6 14.501 20.675 14.501 21.0125C14.501 21.275 14.6885 21.5875 15.1885 21.4875C19.259 20.1133 21.9999 16.2963 22.001 12C22.001 6.475 17.526 2 12.001 2Z"
-            ></path>
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="size-8">
+            <path d="M12.001 2C6.47598 2 2.00098 6.475 2.00098 12C2.00098 16.425 4.86348 20.1625 8.83848 21.4875C9.33848 21.575 9.52598 21.275 9.52598 21.0125C9.52598 20.775 9.51348 19.9875 9.51348 19.15C7.00098 19.6125 6.35098 18.5375 6.15098 17.975C6.03848 17.6875 5.55098 16.8 5.12598 16.5625C4.77598 16.375 4.27598 15.9125 5.11348 15.9C5.90098 15.8875 6.46348 16.625 6.65098 16.925C7.55098 18.4375 8.98848 18.0125 9.56348 17.75C9.65098 17.1 9.91348 16.6625 10.201 16.4125C7.97598 16.1625 5.65098 15.3 5.65098 11.475C5.65098 10.3875 6.03848 9.4875 6.67598 8.7875C6.57598 8.5375 6.22598 7.5125 6.77598 6.1375C6.77598 6.1375 7.61348 5.875 9.52598 7.1625C10.326 6.9375 11.176 6.825 12.026 6.825C12.876 6.825 13.726 6.9375 14.526 7.1625C16.4385 5.8625 17.276 6.1375 17.276 6.1375C17.826 7.5125 17.476 8.5375 17.376 8.7875C18.0135 9.4875 18.401 10.375 18.401 11.475C18.401 15.3125 16.0635 16.1625 13.8385 16.4125C14.201 16.725 14.5135 17.325 14.5135 18.2625C14.5135 19.6 14.501 20.675 14.501 21.0125C14.501 21.275 14.6885 21.5875 15.1885 21.4875C19.259 20.1133 21.9999 16.2963 22.001 12C22.001 6.475 17.526 2 12.001 2Z"></path>
           </svg>
         </a>
+
         <a
           target="_blank"
+          rel="noopener noreferrer"
           href="https://www.linkedin.com/in/ahmer-bin-faheem-11469723a/"
           aria-label="LinkedIn"
-          class="text-[var(--white-icon)] hover:text-white transition duration-300 ease-in-out border border-1 border-[var(--white-icon-tr)] p-3 rounded-xl bg-[#1414149c] hover:bg-[var(--white-icon-tr)]"
+          class="text-[var(--white-icon)] hover:text-white transition duration-300 ease-in-out border border-[var(--white-icon-tr)] p-3 rounded-xl bg-[#1414149c] hover:bg-[var(--white-icon-tr)]"
         >
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            viewBox="0 0 24 24"
-            fill="currentColor"
-            class="size-8"
-          >
-            <path
-              d="M18.3362 18.339H15.6707V14.1622C15.6707 13.1662 15.6505 11.8845 14.2817 11.8845C12.892 11.8845 12.6797 12.9683 12.6797 14.0887V18.339H10.0142V9.75H12.5747V10.9207H12.6092C12.967 10.2457 13.837 9.53325 15.1367 9.53325C17.8375 9.53325 18.337 11.3108 18.337 13.6245V18.339H18.3362ZM7.00373 8.57475C6.14573 8.57475 5.45648 7.88025 5.45648 7.026C5.45648 6.1725 6.14648 5.47875 7.00373 5.47875C7.85873 5.47875 8.55173 6.1725 8.55173 7.026C8.55173 7.88025 7.85798 8.57475 7.00373 8.57475ZM8.34023 18.339H5.66723V9.75H8.34023V18.339ZM19.6697 3H4.32923C3.59498 3 3.00098 3.5805 3.00098 4.29675V19.7033C3.00098 20.4202 3.59498 21 4.32923 21H19.6675C20.401 21 21.001 20.4202 21.001 19.7033V4.29675C21.001 3.5805 20.401 3 19.6675 3H19.6697Z"
-            ></path>
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="size-8">
+            <path d="M18.3362 18.339H15.6707V14.1622C15.6707 13.1662 15.6505 11.8845 14.2817 11.8845C12.892 11.8845 12.6797 12.9683 12.6797 14.0887V18.339H10.0142V9.75H12.5747V10.9207H12.6092C12.967 10.2457 13.837 9.53325 15.1367 9.53325C17.8375 9.53325 18.337 11.3108 18.337 13.6245V18.339H18.3362ZM7.00373 8.57475C6.14573 8.57475 5.45648 7.88025 5.45648 7.026C5.45648 6.1725 6.14648 5.47875 7.00373 5.47875C7.85873 5.47875 8.55148 6.1725 8.55148 7.026C8.55148 7.88025 7.85798 8.57475 7.00373 8.57475ZM8.34023 18.339H5.66723V9.75H8.34023V18.339ZM19.6697 3H4.32923C3.59498 3 3.00098 3.5805 3.00098 4.29675V19.7033C3.00098 20.4202 3.59498 21 4.32923 21H19.6675C20.401 21 21.001 20.4202 21.001 19.7033V4.29675C21.001 3.5805 20.401 3 19.6675 3H19.6697Z"></path>
           </svg>
         </a>
+
         <a
-          target="_blank"
-          href="mailto:hello@example.com"
+          href="mailto:YOUR_EMAIL@example.com"
           aria-label="Email"
-          class="text-[var(--white-icon)] hover:text-white transition duration-300 ease-in-out border border-1 border-[var(--white-icon-tr)] p-3 rounded-xl bg-[#1414149c] hover:bg-[var(--white-icon-tr)]"
+          class="text-[var(--white-icon)] hover:text-white transition duration-300 ease-in-out border border-[var(--white-icon-tr)] p-3 rounded-xl bg-[#1414149c] hover:bg-[var(--white-icon-tr)]"
         >
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            width="2.1em"
-            height="2.1em"
-            viewBox="0 0 24 24"
-          >
-            <path
-              fill="currentColor"
-              d="m18.73 5.41l-1.28 1L12 10.46L6.55 6.37l-1.28-1A2 2 0 0 0 2 7.05v11.59A1.36 1.36 0 0 0 3.36 20h3.19v-7.72L12 16.37l5.45-4.09V20h3.19A1.36 1.36 0 0 0 22 18.64V7.05a2 2 0 0 0-3.27-1.64"
-            ></path>
+          <svg xmlns="http://www.w3.org/2000/svg" width="2.1em" height="2.1em" viewBox="0 0 24 24">
+            <path fill="currentColor" d="m18.73 5.41l-1.28 1L12 10.46L6.55 6.37l-1.28-1A2 2 0 0 0 2 7.05v11.59A1.36 1.36 0 0 0 3.36 20h3.19v-7.72L12 16.37l5.45-4.09V20h3.19A1.36 1.36 0 0 0 22 18.64V7.05a2 2 0 0 0-3.27-1.64"></path>
           </svg>
         </a>
+
+        <!-- RESUME DOWNLOAD -->
+        <a
+          href={`${import.meta.env.BASE_URL}resume.pdf`}
+          download="Ahmer-Bin-Faheem-Resume.pdf"
+          class="group inline-flex items-center justify-center gap-2 min-h-[56px] px-5 rounded-xl border border-[#a476ff]/50 bg-[#a476ff]/10 text-white font-semibold text-sm md:text-base transition-all duration-300 hover:bg-[#a476ff] hover:border-[#a476ff] hover:shadow-[0_0_24px_rgba(164,118,255,0.2)]"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="size-5 transition-transform duration-300 group-hover:translate-y-0.5">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <path d="m7 10 5 5 5-5" />
+            <path d="M12 15V3" />
+          </svg>
+          <span>Download Resume</span>
+        </a>
+
       </div>
     </div>
 
+    <!-- TECHNOLOGY LOGO WALL -->
     <LogoWall />
 
-    <div class="flex flex-col lg:flex-row items-center gap-8">
-      <SkillsList client:load />
-      <div
-        class="flex justify-center md:w-full md:h-[292px] size-[290px] pt-3 md:pt-9 md:ml-16"
-      >
-        <LetterGlitch
-          client:load
-          glitchColors={["#5e4491", "#A476FF", "#241a38"]}
-          glitchSpeed={33}
-          centerVignette={false}
-          outerVignette={true}
-          smooth={true}
-        />
+    <!-- WHAT I BUILD -->
+    <section id="expertise" class="w-full pt-10 md:pt-14 pb-0">
+
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 md:mb-12">
+        <div>
+          <div class="flex items-center gap-2 mb-4">
+            <span class="w-2 h-2 rounded-full bg-[#a476ff]"></span>
+            <span class="text-xs tracking-[0.25em] uppercase text-[#a476ff] font-semibold">
+              Capabilities
+            </span>
+          </div>
+
+          <h2 class="text-4xl md:text-6xl font-bold tracking-tight text-white">
+            What I <span class="text-[#a476ff]">Build.</span>
+          </h2>
+        </div>
+
+        <p class="text-[#99949f] text-sm md:text-base leading-relaxed max-w-md">
+          Turning ideas into interactive experiences through gameplay,
+          creative systems and technology.
+        </p>
       </div>
-    </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+
+        <!-- FEATURED GAME DEVELOPMENT CARD -->
+        <article class="group relative lg:col-span-7 min-h-[430px] md:min-h-[490px] overflow-hidden rounded-2xl border border-white/10 bg-[#17151c]">
+
+          <img
+            src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1400&q=85"
+            alt="Gaming environment"
+            class="absolute inset-0 w-full h-full object-cover opacity-65 transition-transform duration-700 group-hover:scale-105"
+            loading="lazy"
+          />
+
+          <div class="absolute inset-0 bg-gradient-to-t from-[#100e15] via-[#100e15]/40 to-transparent"></div>
+
+          <div class="absolute top-6 left-6 flex items-center gap-2">
+            <span class="text-xs tracking-widest text-white/70">01</span>
+            <span class="w-8 h-px bg-[#a476ff]"></span>
+            <span class="text-xs tracking-[0.2em] uppercase text-white/70">
+              Core Expertise
+            </span>
+          </div>
+
+          <div class="absolute bottom-0 left-0 right-0 p-6 md:p-9">
+            <span class="text-[#b995ff] text-xs uppercase tracking-[0.2em] font-semibold">
+              Game Development
+            </span>
+
+            <h3 class="text-3xl md:text-4xl font-bold text-white mt-3 mb-4">
+              Gameplay & Interactive Experiences
+            </h3>
+
+            <p class="text-white/65 text-sm leading-relaxed max-w-lg mb-6">
+              Building engaging gameplay mechanics, interactive environments
+              and simulation experiences using Unity and C#.
+            </p>
+
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1.5 rounded-full border border-white/20 text-xs text-white/80">Unity</span>
+              <span class="px-3 py-1.5 rounded-full border border-white/20 text-xs text-white/80">C#</span>
+              <span class="px-3 py-1.5 rounded-full border border-white/20 text-xs text-white/80">Gameplay Mechanics</span>
+              <span class="px-3 py-1.5 rounded-full border border-white/20 text-xs text-white/80">Simulation</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- RIGHT SIDE CARDS -->
+        <div class="lg:col-span-5 grid grid-rows-2 gap-5">
+
+          <article class="group relative min-h-[230px] overflow-hidden rounded-2xl border border-white/10 bg-[#17151c]">
+
+            <img
+              src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=1000&q=85"
+              alt="Digital gaming visuals"
+              class="absolute inset-0 w-full h-full object-cover opacity-45 transition-transform duration-700 group-hover:scale-105"
+              loading="lazy"
+            />
+
+            <div class="absolute inset-0 bg-gradient-to-t from-[#100e15] via-[#100e15]/50 to-transparent"></div>
+
+            <div class="absolute top-5 left-5 text-xs tracking-widest text-white/60">
+              02 / GAME SYSTEMS
+            </div>
+
+            <div class="absolute bottom-0 p-6">
+              <h3 class="text-2xl font-bold text-white mb-2">
+                UI & Game Systems
+              </h3>
+              <p class="text-white/65 text-sm leading-relaxed max-w-sm">
+                Game interfaces, menus, progression and integrated gameplay systems.
+              </p>
+            </div>
+          </article>
+
+          <article class="group relative min-h-[230px] overflow-hidden rounded-2xl border border-white/10 bg-[#17151c]">
+
+            <img
+              src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1000&q=85"
+              alt="Technology and hardware"
+              class="absolute inset-0 w-full h-full object-cover opacity-40 transition-transform duration-700 group-hover:scale-105"
+              loading="lazy"
+            />
+
+            <div class="absolute inset-0 bg-gradient-to-t from-[#100e15] via-[#100e15]/55 to-transparent"></div>
+
+            <div class="absolute top-5 left-5 text-xs tracking-widest text-white/60">
+              03 / MOBILE & INTEGRATION
+            </div>
+
+            <div class="absolute bottom-0 p-6">
+              <h3 class="text-2xl font-bold text-white mb-2">
+                Optimization & Integration
+              </h3>
+              <p class="text-white/65 text-sm leading-relaxed max-w-sm">
+                Mobile game optimization, Firebase services, advertising SDKs
+                and performance-focused development.
+              </p>
+            </div>
+          </article>
+
+        </div>
+      </div>
+
+      <!-- TECHNOLOGY STRIP -->
+      <div class="mt-6 pt-5 border-t border-white/10 flex flex-wrap items-center justify-between gap-4">
+        <span class="text-xs uppercase tracking-[0.2em] text-white/40">
+          Technologies & Tools
+        </span>
+
+        <div class="flex flex-wrap gap-x-6 gap-y-3 text-sm text-white/65">
+          <span>Unity</span>
+          <span>C#</span>
+          <span>Firebase</span>
+          <span>AdMob</span>
+          <span>AppLovin MAX</span>
+          <span>Git</span>
+        </div>
+      </div>
+
+    </section>
+
   </div>
 </section>
 

@@ -5,7 +5,8 @@ interface Project {
   image: string;
   link: string;
   preview: string;
-  status: string;
+  number: string;
+  description: string;
 }
 
 const projects: Project[] = [
@@ -14,86 +15,559 @@ const projects: Project[] = [
     image: `${import.meta.env.BASE_URL}images/calmDown.png`,
     link: "https://play.google.com/store/apps/details?id=com.srt.calm.down.legend.game&hl=en",
     preview: "https://play.google.com/store/apps/details?id=com.srt.calm.down.legend.game&hl=en",
-    status: "Deployed",
+    number: "01",
+    description:
+      "A casual 1v1 mobile game featuring timing-based challenges, interactive obstacles and engaging competitive gameplay.",
   },
   {
     title: "Sled Surfers",
     image: `${import.meta.env.BASE_URL}images/sled-surfers.png`,
     link: "https://play.google.com/store/apps/details?id=com.srt.sled.surfer.snow.slide.race.game&hl=en",
     preview: "https://play.google.com/store/apps/details?id=com.srt.sled.surfer.snow.slide.race.game&hl=en",
-    status: "Deployed",
+    number: "02",
+    description:
+      "A snow racing experience featuring sled movement, dynamic surface acceleration, progression and upgrade mechanics.",
   },
   {
     title: "Prison Escape",
     image: `${import.meta.env.BASE_URL}images/prison-escape.png`,
     link: "https://play.google.com/store/apps/details?id=com.fgl.prison.escape.sim&hl=en",
     preview: "https://play.google.com/store/apps/details?id=com.fgl.prison.escape.sim&hl=en",
-    status: "Deployed",
+    number: "03",
+    description:
+      "A 3D mobile simulation game built around prison escape gameplay, interactive environments and exploration.",
   },
   {
     title: "Monkey Zoo Prank",
     image: `${import.meta.env.BASE_URL}images/monkey-pranks.png`,
     link: "https://play.google.com/store/apps/details?id=com.nickogames.naughty.monkey.game",
     preview: "https://play.google.com/store/apps/details?id=com.nickogames.naughty.monkey.game",
-    status: "Deployed",
+    number: "04",
+    description:
+      "A playful 3D mobile experience featuring mischievous monkey characters, humorous interactions and zoo-themed gameplay.",
   },
 ];
 ---
 
 <section
   id="projects"
-  class="py-12 border-t border-[#ffffff10] text-[var(--white)]"
+  class="py-14 md:py-16 border-t border-[#ffffff10] text-[var(--white)] overflow-hidden"
 >
-  <div class="max-w-5xl mx-auto">
-    <h2 class="text-lg text-[var(--sec)] mb-2 shiny-sec">My work</h2>
-    <h3 class="text-4xl md:text-5xl font-medium mb-8">Projects</h3>
+  <div class="w-full max-w-[1400px] mx-auto">
 
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-      {
-        projects.map((project) => (
-          <div class="group">
+    <!-- SECTION HEADER -->
+    <div class="flex items-end justify-between gap-5 mb-9 md:mb-11">
+
+      <div>
+        <div class="flex items-center gap-2 mb-3">
+          <span class="w-2 h-2 rounded-full bg-[#a476ff]"></span>
+          <span class="text-xs tracking-[0.25em] uppercase text-[#a476ff] font-semibold">
+            Portfolio
+          </span>
+        </div>
+
+        <h2 class="text-4xl md:text-6xl font-bold tracking-tight text-white">
+          Selected <span class="text-[#a476ff]">Works.</span>
+        </h2>
+      </div>
+
+      <!-- CAROUSEL CONTROLS -->
+      <div class="flex items-center gap-2 shrink-0 pb-1">
+
+        <!-- PREVIOUS -->
+        <button
+          type="button"
+          data-project-prev
+          aria-label="Previous project"
+          class="project-control"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 12H5" />
+            <path d="m12 19-7-7 7-7" />
+          </svg>
+        </button>
+
+        <!-- AUTOPLAY TOGGLE -->
+        <button
+          type="button"
+          data-project-toggle
+          aria-label="Pause automatic project movement"
+          aria-pressed="false"
+          class="project-control project-toggle"
+        >
+          <!-- PAUSE ICON -->
+          <svg data-pause-icon xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M8 5h3v14H8zM15 5h3v14h-3z" />
+          </svg>
+
+          <!-- PLAY ICON -->
+          <svg data-play-icon xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="hidden">
+            <path d="M7 4.75a.75.75 0 0 1 1.14-.64l11 7.25a.75.75 0 0 1 0 1.28l-11 7.25A.75.75 0 0 1 7 19.25z" />
+          </svg>
+        </button>
+
+        <!-- NEXT -->
+        <button
+          type="button"
+          data-project-next
+          aria-label="Next project"
+          class="project-control"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 12h14" />
+            <path d="m12 5 7 7-7 7" />
+          </svg>
+        </button>
+
+      </div>
+    </div>
+
+    <!-- PROJECT CAROUSEL -->
+    <div
+      class="project-marquee"
+      data-project-marquee
+      aria-label="Project showcase"
+    >
+
+      <div class="project-track flex items-start w-max">
+
+        <!-- ORIGINAL PROJECT CARDS -->
+        {projects.map((project) => (
+          <article class="project-card shrink-0 group">
+
+            <!-- IMAGE -->
             <a
               href={project.preview}
               target="_blank"
               rel="noopener noreferrer"
-              class="block"
+              aria-label={`View ${project.title}`}
+              class="project-image-link relative block overflow-hidden rounded-2xl border border-white/10 bg-[#17151c]"
             >
-              <div class="rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-shadow duration-300 mb-4">
-                <img
-                  src={project.image}
-                  alt={project.title}
-                  class="w-full h-48 md:h-72 object-cover group-hover:scale-105 transition-transform duration-300"
-                />
+
+              <div class="absolute top-4 left-4 z-10 flex items-center gap-2 rounded-full border border-white/15 bg-black/55 backdrop-blur-md px-3 py-2">
+                <span class="text-[10px] font-semibold tracking-wider text-white">
+                  {project.number}
+                </span>
+
+                <span class="w-1 h-1 rounded-full bg-[#a476ff]"></span>
+
+                <span class="text-[10px] font-medium text-white/90">
+                  {project.title}
+                </span>
               </div>
-              <div class="flex items-center px-3">
-                <div class="flex-grow">
-                  <h4 class="text-2xl font-semibold">{project.title}</h4>
-                  <span class="py-1 text-sm text-[var(--white-icon)]">
-                    {project.status}
-                  </span>
-                </div>
-                <div class="flex gap-2 ml-auto">
-                  <a
-                    target="_blank"
-                    href={project.preview}
-                    aria-label="Preview"
-                    class="size-14 flex justify-center items-center text-[var(--white-icon)] hover:text-white transition duration-300 ease-in-out border border-1 border-[var(--white-icon-tr)] p-3 rounded-xl bg-[#1414149c] hover:bg-[var(--white-icon-tr)]"
-                  >
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      viewBox="0 0 24 24"
-                      fill="currentColor"
-                      class="size-7"
-                    >
-                      <path d="M16.0037 9.41421L7.39712 18.0208L5.98291 16.6066L14.5895 8H7.00373V6H18.0037V17H16.0037V9.41421Z" />
-                    </svg>
-                  </a>
-                </div>
+
+              <img
+                src={project.image}
+                alt={project.title}
+                loading="lazy"
+                draggable="false"
+                class="w-full aspect-[16/10] object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+              />
+
+              <div class="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent opacity-70 group-hover:opacity-100 transition-opacity duration-300"></div>
+
+              <div class="absolute bottom-4 right-4 size-11 rounded-full bg-[#a476ff] text-white flex items-center justify-center opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300 shadow-lg shadow-purple-950/30">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="size-5">
+                  <path d="M16.0037 9.41421L7.39712 18.0208L5.98291 16.6066L14.5895 8H7.00373V6H18.0037V17H16.0037V9.41421Z" />
+                </svg>
               </div>
+
             </a>
-          </div>
-        ))
-      }
+
+            <!-- PROJECT DETAILS -->
+            <div class="pt-5 px-1">
+
+              <h3 class="text-lg md:text-xl font-semibold text-white tracking-tight group-hover:text-[#b995ff] transition-colors duration-300">
+                {project.title}
+              </h3>
+
+              <p class="text-sm text-[#99949f] leading-relaxed mt-2 min-h-[60px]">
+                {project.description}
+              </p>
+
+              <!-- TECHNOLOGIES -->
+              <div class="flex items-center gap-2 mt-4">
+
+                <span class="inline-flex items-center rounded-lg border border-[#a476ff]/35 bg-[#a476ff]/[0.07] px-3.5 py-1.5 text-[11px] font-medium tracking-wide text-[#c5aaff]">
+                  Unity
+                </span>
+
+                <span class="inline-flex items-center rounded-lg border border-white/15 bg-white/[0.035] px-3.5 py-1.5 text-[11px] font-medium tracking-wide text-white/70">
+                  Android
+                </span>
+
+              </div>
+
+              <!-- GOOGLE PLAY BUTTON -->
+              <a
+                href={project.link}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="google-play-link mt-5"
+                aria-label={`View ${project.title} on Google Play`}
+              >
+
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="size-[17px]">
+                  <path d="M3.5 2.75c-.3.3-.5.8-.5 1.5v15.5c0 .7.2 1.2.5 1.5L12 13 3.5 2.75Zm9.5 9.25 2.5-2.5L5.3 2.8l7.7 9.2Zm0 0-7.7 9.2 10.2-6.7-2.5-2.5Zm3.2-3.2-2.4 2.4 2.4 2.4 3.1-1.9c1-.6 1-1.5 0-2.1l-3.1-1.8Z" />
+                </svg>
+
+                <span>View on Google Play</span>
+
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="size-4 ml-auto">
+                  <path d="M7 17 17 7M7 7h10v10" />
+                </svg>
+
+              </a>
+
+            </div>
+
+          </article>
+        ))}
+
+        <!-- DUPLICATES FOR SEAMLESS INFINITE LOOP -->
+        {projects.map((project) => (
+          <article class="project-card shrink-0 group" aria-hidden="true">
+
+            <div class="project-image-link relative block overflow-hidden rounded-2xl border border-white/10 bg-[#17151c]">
+              <div class="absolute top-4 left-4 z-10 flex items-center gap-2 rounded-full border border-white/15 bg-black/55 backdrop-blur-md px-3 py-2">
+                <span class="text-[10px] font-semibold tracking-wider text-white">
+                  {project.number}
+                </span>
+                <span class="w-1 h-1 rounded-full bg-[#a476ff]"></span>
+                <span class="text-[10px] font-medium text-white/90">
+                  {project.title}
+                </span>
+              </div>
+
+              <img
+                src={project.image}
+                alt=""
+                loading="lazy"
+                draggable="false"
+                class="w-full aspect-[16/10] object-cover"
+              />
+            </div>
+
+            <div class="pt-5 px-1">
+              <h3 class="text-lg md:text-xl font-semibold text-white tracking-tight">
+                {project.title}
+              </h3>
+
+              <p class="text-sm text-[#99949f] leading-relaxed mt-2 min-h-[60px]">
+                {project.description}
+              </p>
+
+              <div class="flex items-center gap-2 mt-4">
+                <span class="inline-flex items-center rounded-lg border border-[#a476ff]/35 bg-[#a476ff]/[0.07] px-3.5 py-1.5 text-[11px] font-medium tracking-wide text-[#c5aaff]">
+                  Unity
+                </span>
+                <span class="inline-flex items-center rounded-lg border border-white/15 bg-white/[0.035] px-3.5 py-1.5 text-[11px] font-medium tracking-wide text-white/70">
+                  Android
+                </span>
+              </div>
+
+              <div class="google-play-link mt-5 pointer-events-none">
+                <span>View on Google Play</span>
+                <span class="ml-auto">↗</span>
+              </div>
+            </div>
+
+          </article>
+        ))}
+
+      </div>
     </div>
+
+    <!-- BOTTOM ACCENT -->
+    <div class="mt-10 pt-5 border-t border-white/10 flex items-center justify-between">
+      <span class="text-[10px] md:text-xs uppercase tracking-[0.2em] text-white/40">
+        Selected Development Work
+      </span>
+
+      <span class="text-[10px] md:text-xs tracking-widest text-[#a476ff]">
+        04 PROJECTS
+      </span>
+    </div>
+
   </div>
 </section>
+
+<style>
+  .project-marquee {
+    --project-gap: 28px;
+    overflow: hidden;
+    width: 100%;
+  }
+
+  .project-track {
+    gap: var(--project-gap);
+    width: max-content;
+    transform: translate3d(0, 0, 0);
+    will-change: transform;
+  }
+
+  .project-card {
+    width: clamp(340px, 37vw, 455px);
+  }
+
+  .project-image-link {
+    isolation: isolate;
+  }
+
+  .project-control {
+    width: 46px;
+    height: 46px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.035);
+    color: rgba(255, 255, 255, 0.75);
+    cursor: pointer;
+    transition: background 0.25s ease, border-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
+  }
+
+  .project-control svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .project-control:hover {
+    background: #a476ff;
+    border-color: #a476ff;
+    color: white;
+  }
+
+  .project-control:active {
+    transform: scale(0.92);
+  }
+
+  .project-control:focus-visible,
+  .google-play-link:focus-visible {
+    outline: 2px solid #a476ff;
+    outline-offset: 4px;
+  }
+
+  .google-play-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 46px;
+    padding: 0 15px;
+    border: 1px solid rgba(164, 118, 255, 0.3);
+    border-radius: 11px;
+    background: rgba(164, 118, 255, 0.055);
+    color: #c5aaff;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.025em;
+    text-decoration: none;
+    transition: all 0.3s ease;
+  }
+
+  .google-play-link:hover {
+    color: white;
+    background: #a476ff;
+    border-color: #a476ff;
+    box-shadow: 0 6px 24px rgba(164, 118, 255, 0.16);
+  }
+
+  @media (max-width: 767px) {
+    .project-marquee {
+      --project-gap: 18px;
+    }
+
+    .project-card {
+      width: min(84vw, 370px);
+    }
+
+    .project-control {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+    }
+
+    .project-control svg {
+      width: 17px;
+      height: 17px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .project-track,
+    .project-control,
+    .google-play-link {
+      will-change: auto;
+      transition-duration: 0.01ms;
+    }
+  }
+</style>
+
+<script>
+  function initializeProjectCarousel() {
+    const marquee = document.querySelector<HTMLElement>("[data-project-marquee]");
+    const track = marquee?.querySelector<HTMLElement>(".project-track");
+
+    const previousButton = document.querySelector<HTMLButtonElement>("[data-project-prev]");
+    const nextButton = document.querySelector<HTMLButtonElement>("[data-project-next]");
+    const toggleButton = document.querySelector<HTMLButtonElement>("[data-project-toggle]");
+
+    const pauseIcon = toggleButton?.querySelector<SVGElement>("[data-pause-icon]");
+    const playIcon = toggleButton?.querySelector<SVGElement>("[data-play-icon]");
+
+    if (
+      !marquee ||
+      !track ||
+      !previousButton ||
+      !nextButton ||
+      !toggleButton ||
+      marquee.dataset.initialized === "true"
+    ) return;
+
+    marquee.dataset.initialized = "true";
+
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    let position = 0;
+    let loopWidth = 0;
+    let animationFrame = 0;
+    let previousTime = 0;
+
+    let isPlaying = !reducedMotion.matches;
+    let targetPosition: number | null = null;
+
+    const automaticSpeed = 35;
+    const manualSpeed = 900;
+
+    function normalizePosition(value: number) {
+      if (loopWidth <= 0) return 0;
+
+      return ((value % loopWidth) + loopWidth) % loopWidth;
+    }
+
+    function measureCarousel() {
+      const originalCards = track!.querySelectorAll(".project-card");
+
+      if (originalCards.length < 8) return;
+
+      loopWidth = track!.scrollWidth / 2;
+
+      position = normalizePosition(position);
+      track!.style.transform = `translate3d(${-position}px, 0, 0)`;
+    }
+
+    function moveByOneProject(direction: number) {
+      if (loopWidth <= 0) measureCarousel();
+      if (loopWidth <= 0) return;
+
+      const firstCard = track!.querySelector<HTMLElement>(".project-card");
+
+      if (!firstCard) return;
+
+      const cardWidth = firstCard.getBoundingClientRect().width;
+      const gap = parseFloat(getComputedStyle(track!).gap) || 0;
+
+      const distance = cardWidth + gap;
+
+      targetPosition = normalizePosition(
+        (targetPosition ?? position) + direction * distance
+      );
+    }
+
+    function updateToggle() {
+      toggleButton!.setAttribute("aria-pressed", String(!isPlaying));
+
+      if (isPlaying) {
+        toggleButton!.setAttribute("aria-label", "Pause automatic project movement");
+        pauseIcon?.classList.remove("hidden");
+        playIcon?.classList.add("hidden");
+      } else {
+        toggleButton!.setAttribute("aria-label", "Resume automatic project movement");
+        pauseIcon?.classList.add("hidden");
+        playIcon?.classList.remove("hidden");
+      }
+    }
+
+    function animate(time: number) {
+      if (!previousTime) previousTime = time;
+
+      const deltaTime = Math.min((time - previousTime) / 1000, 0.05);
+      previousTime = time;
+
+      if (loopWidth > 0) {
+        if (targetPosition !== null) {
+          let difference = targetPosition - position;
+
+          if (difference > loopWidth / 2) {
+            difference -= loopWidth;
+          } else if (difference < -loopWidth / 2) {
+            difference += loopWidth;
+          }
+
+          const step = manualSpeed * deltaTime;
+
+          if (Math.abs(difference) <= step) {
+            position = targetPosition;
+            targetPosition = null;
+          } else {
+            position = normalizePosition(
+              position + Math.sign(difference) * step
+            );
+          }
+        } else if (isPlaying) {
+          // Automatic movement: projects travel from right to left.
+          position = normalizePosition(
+            position + automaticSpeed * deltaTime
+          );
+        }
+
+        track!.style.transform = `translate3d(${-position}px, 0, 0)`;
+      }
+
+      animationFrame = requestAnimationFrame(animate);
+    }
+
+    previousButton.addEventListener("click", () => {
+      // Move one project to the left.
+      moveByOneProject(1);
+    });
+
+    nextButton.addEventListener("click", () => {
+      // Move one project to the right.
+      moveByOneProject(-1);
+    });
+
+    toggleButton.addEventListener("click", () => {
+      isPlaying = !isPlaying;
+      updateToggle();
+    });
+
+    reducedMotion.addEventListener("change", (event) => {
+      if (event.matches) {
+        isPlaying = false;
+        updateToggle();
+      }
+    });
+
+    const resizeObserver = new ResizeObserver(() => {
+      measureCarousel();
+    });
+
+    resizeObserver.observe(track);
+
+    window.addEventListener("pagehide", () => {
+      cancelAnimationFrame(animationFrame);
+      resizeObserver.disconnect();
+    }, { once: true });
+
+    measureCarousel();
+    updateToggle();
+
+    animationFrame = requestAnimationFrame(animate);
+  }
+
+  initializeProjectCarousel();
+</script>

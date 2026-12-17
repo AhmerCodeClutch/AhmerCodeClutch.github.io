@@ -1,0 +1,207 @@
+
+---
+const experiences = [
+  {
+    period: "Apr 2026 — present",
+    role: "Unity Developer",
+    company: "Gamivision",
+    type: "On-site",
+    description:
+      "Worked on Unity game development, implementing gameplay features and contributing to project development and debugging."
+  },
+  {
+    period: "May 2025 — Mar 2026",
+    role: "Junior Unity Game Developer",
+    company: "Nicko Games",
+    type: "On-site",
+    description:
+      "Contributed to Unity game projects, working on development tasks and gameplay implementation."
+  },
+  {
+    period: "Nov 2022 — Aug 2024",
+    role: "Unity Game Developer",
+    company: "DigiPix Inc.",
+    type: "On-site",
+    description:
+      "Worked on 3D automotive showroom and vehicle simulation projects, including a Porsche 911 GT3 RS experience."
+  }
+];
+---
+
+<section id="experience" class="w-full py-16 border-t border-[#ffffff10] text-[var(--white)]">
+  <div class="section-heading">
+    <p class="eyebrow">MY JOURNEY</p>
+    <h2>Experience<span>.</span></h2>
+    <p class="section-description">
+      My professional experience in game development.
+    </p>
+  </div>
+
+  <div class="timeline">
+    {experiences.map((item) => (
+      <article class="timeline-item">
+        <div class="timeline-marker">
+          <span></span>
+        </div>
+
+        <div class="experience-content">
+          <p class="period">{item.period}</p>
+          <h3>{item.role}</h3>
+          <div class="company-row">
+            <span class="company">{item.company}</span>
+            <span class="work-type">{item.type}</span>
+          </div>
+          <p class="description">{item.description}</p>
+        </div>
+      </article>
+    ))}
+  </div>
+</section>
+
+<style>
+  .experience-section {
+    width: 100%;
+    padding: 100px 0;
+    color: #dfdfdf;
+  }
+
+  .section-heading {
+    margin-bottom: 55px;
+  }
+
+  .eyebrow {
+    color: #a476ff;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    margin-bottom: 12px;
+  }
+
+  .section-heading h2 {
+    font-size: clamp(36px, 5vw, 52px);
+    font-weight: 700;
+    margin: 0;
+    letter-spacing: -1.5px;
+  }
+
+  .section-heading h2 span {
+    color: #a476ff;
+  }
+
+  .section-description {
+    color: #929292;
+    font-size: 15px;
+    margin-top: 12px;
+  }
+
+  .timeline {
+    position: relative;
+    max-width: 850px;
+  }
+
+  .timeline-item {
+    position: relative;
+    display: grid;
+    grid-template-columns: 24px 1fr;
+    column-gap: 25px;
+    padding-bottom: 48px;
+  }
+
+  .timeline-item:not(:last-child)::before {
+    content: "";
+    position: absolute;
+    left: 8px;
+    top: 19px;
+    bottom: -1px;
+    width: 1px;
+    background: linear-gradient(
+      to bottom,
+      rgba(164, 118, 255, 0.65),
+      rgba(164, 118, 255, 0.12)
+    );
+  }
+
+  .timeline-marker {
+    position: relative;
+    z-index: 1;
+    width: 17px;
+    height: 17px;
+    margin-top: 3px;
+    border: 1.5px solid #a476ff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #101010;
+  }
+
+  .timeline-marker span {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #a476ff;
+  }
+
+  .period {
+    color: #929292;
+    font-size: 12px;
+    letter-spacing: 0.5px;
+    margin: 0 0 9px;
+  }
+
+  .experience-content h3 {
+    color: #ededed;
+    font-size: 23px;
+    font-weight: 600;
+    margin: 0 0 8px;
+  }
+
+  .company-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 13px;
+  }
+
+  .company {
+    color: #a476ff;
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  .work-type {
+    color: #a5a5a5;
+    font-size: 11px;
+    border: 1px solid #353535;
+    border-radius: 20px;
+    padding: 4px 10px;
+  }
+
+  .description {
+    color: #a5a5a5;
+    font-size: 14px;
+    line-height: 1.8;
+    max-width: 680px;
+    margin: 0;
+  }
+
+  @media (max-width: 600px) {
+    .experience-section {
+      padding: 70px 0;
+    }
+
+    .timeline-item {
+      column-gap: 16px;
+      padding-bottom: 38px;
+    }
+
+    .experience-content h3 {
+      font-size: 20px;
+    }
+
+    .company {
+      font-size: 15px;
+    }
+  }
+</style>
