@@ -1,68 +1,59 @@
+
 ---
 const technologies = [
-  {
-    name: "Unity",
-    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/unity/unity-original.svg",
-  },
-  {
-    name: "C#",
-    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/csharp/csharp-original.svg",
-  },
-  {
-    name: "C++",
-    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cplusplus/cplusplus-original.svg",
-  },
-  {
-    name: "Git",
-    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg",
-  },
-  {
-    name: "GitHub",
-    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg",
-  },
-  {
-    name: "Firebase",
-    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/firebase/firebase-plain.svg",
-  },
-  {
-    name: "Android",
-    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/android/android-original.svg",
-  },
+  { name: "Unity", color: "#A6A6A6" },
+  { name: "2D&3D Games", color: "#C5C5C5" },
+  { name: "C#", color: "#9B7BFF" },
+  { name: "C++", color: "#659BFF" },
+  { name: "Multiplayer", color: "#65B8FF" },
+  { name: "Gameplay Mechanics", color: "#FF9B63" },
+  { name: "Game Optimization", color: "#57D6B0" },
+  { name: "Debugging", color: "#F5C66B" },
+  { name: "Git", color: "#FF866B" },
+  { name: "Firebase", color: "#FFCA65" },
+  { name: "Android", color: "#8DDC91" },
+  { name: "UI Development", color: "#E68CFF" },
+  { name: "Google ADMob", color: "#73C7E8" },
+  { name: "Applovin's MAX", color: "#A6A6A6" },
+  { name: "Mobile Game Development", color: "#F18EAA" },
 ];
 ---
 
 <div class="relative overflow-x-hidden py-8 border-y border-[#ffffff10]">
+
+  <!-- Left Gradient -->
   <div
     class="pointer-events-none absolute inset-y-0 left-0 w-32 bg-gradient-to-r from-[var(--background)] to-transparent z-20"
   ></div>
 
+  <!-- Right Gradient -->
   <div
     class="pointer-events-none absolute inset-y-0 right-0 w-32 bg-gradient-to-l from-[var(--background)] to-transparent z-20"
   ></div>
 
+  <!-- Scrolling Skills -->
   <div class="flex animate-scroll w-max will-change-transform">
+
     {
       [...technologies, ...technologies].map((tech, index) => (
         <div
-          class="flex items-center gap-2 pr-12 md:pr-20 group transition-all duration-300"
+          class="flex items-center group"
           aria-hidden={index >= technologies.length ? "true" : "false"}
         >
-          <img
-            src={tech.icon}
-            alt={tech.name}
-            class="h-7 w-auto object-contain transition-transform group-hover:scale-110 opacity-60"
-            width="30"
-            height="30"
-            loading={index < technologies.length ? "eager" : "lazy"}
-            decoding="async"
-          />
-
-          <span class="text-lg font-medium text-[var(--white-icon)] whitespace-nowrap">
+          <span
+            class="skill-name whitespace-nowrap text-lg md:text-xl font-extrabold tracking-tight transition-all duration-300 group-hover:scale-110"
+            style={`--skill-color: ${tech.color}`}
+          >
             {tech.name}
+          </span>
+
+          <span class="text-[#777777] text-xl font-bold opacity-60 select-none mx-12 md:mx-20">
+            ✳
           </span>
         </div>
       ))
     }
+
   </div>
 </div>
 
@@ -81,9 +72,25 @@ const technologies = [
     animation: scroll 60s linear infinite;
   }
 
+  .skill-name {
+    color: var(--skill-color);
+    opacity: 0.85;
+  }
+
+  .group:hover .skill-name {
+    opacity: 1;
+    filter: brightness(1.2);
+  }
+
   @media (min-width: 768px) {
     .animate-scroll {
       animation-duration: 50s;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .animate-scroll {
+      animation: none;
     }
   }
 </style>

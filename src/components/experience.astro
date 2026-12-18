@@ -26,35 +26,93 @@ const experiences = [
       "Worked on 3D automotive showroom and vehicle simulation projects, including a Porsche 911 GT3 RS experience."
   }
 ];
+
+const highlights = [
+  {
+    title: "25+ Games & Projects"
+  },
+  {
+    title: "End-to-End Game Development"
+  },
+  {
+    title: "Third-Party SDK & Ad Integrations"
+  },
+  {
+    title: "Firebase & GameAnalytics Integration"
+  }
+];
 ---
 
-<section id="experience" class="w-full py-16 border-t border-[#ffffff10] text-[var(--white)]">
+<section
+  id="experience"
+  class="experience-section w-full py-16 border-t border-[#ffffff10] text-[var(--white)]"
+>
   <div class="section-heading">
-    <p class="eyebrow">MY JOURNEY</p>
-    <h2>Experience<span>.</span></h2>
-    <p class="section-description">
-      My professional experience in game development.
+    <p class="eyebrow">
+      <span class="heading-dot"></span>
+      MY JOURNEY
     </p>
+    <h2>Experience<span>.</span></h2>
   </div>
 
-  <div class="timeline">
-    {experiences.map((item) => (
-      <article class="timeline-item">
-        <div class="timeline-marker">
-          <span></span>
-        </div>
+  <div class="experience-layout">
 
-        <div class="experience-content">
-          <p class="period">{item.period}</p>
-          <h3>{item.role}</h3>
-          <div class="company-row">
-            <span class="company">{item.company}</span>
-            <span class="work-type">{item.type}</span>
-          </div>
-          <p class="description">{item.description}</p>
+    <!-- LEFT COLUMN -->
+    <div class="experience-overview">
+
+      <div class="experience-years">
+        <span class="years-number">3+</span>
+
+        <div class="years-details">
+          <span class="years-title">Years of Experience</span>
+          <span class="years-subtitle">Crafting Immersive & Engaging Game Experiences</span>
         </div>
-      </article>
-    ))}
+      </div>
+
+      <div class="highlights">
+        {highlights.map((item) => (
+          <div class="highlight-item">
+            <h4>{item.title}</h4>
+            <span class="highlight-arrow">↗</span>
+          </div>
+        ))}
+      </div>
+
+    </div>
+
+    <!-- RIGHT COLUMN -->
+    <div class="employment-column">
+      <div class="employment-heading">
+        <p class="intro-label">
+          <span class="heading-dot"></span>
+          JOURNEY SO FAR
+        </p>
+      </div>
+
+      <div class="timeline">
+        {experiences.map((item) => (
+          <article class="timeline-item">
+            <div class="timeline-marker">
+              <span></span>
+            </div>
+
+            <div class="experience-content">
+              <p class="period">{item.period}</p>
+
+              <h4>{item.role}</h4>
+
+              <div class="company-row">
+                <span class="company">{item.company}</span>
+                <span class="work-type">{item.type}</span>
+              </div>
+
+              <p class="description">{item.description}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+
   </div>
 </section>
 
@@ -66,15 +124,27 @@ const experiences = [
   }
 
   .section-heading {
-    margin-bottom: 55px;
+    margin-bottom: 65px;
   }
 
   .eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 10px;
     color: #a476ff;
     font-size: 12px;
     font-weight: 600;
     letter-spacing: 3px;
     margin-bottom: 12px;
+  }
+
+  .eyebrow-dot {
+    width: 8px;
+    height: 8px;
+    flex-shrink: 0;
+    border: 1.5px solid #a476ff;
+    border-radius: 50%;
+    box-shadow: 0 0 9px #a476ff45;
   }
 
   .section-heading h2 {
@@ -88,44 +158,185 @@ const experiences = [
     color: #a476ff;
   }
 
-  .section-description {
-    color: #929292;
-    font-size: 15px;
-    margin-top: 12px;
+  /* MAIN LAYOUT */
+
+  .experience-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+    gap: clamp(45px, 7vw, 100px);
+    align-items: start;
   }
+
+  /* LEFT COLUMN */
+
+  .experience-overview {
+    width: 100%;
+  }
+
+  /* EXPERIENCE YEARS */
+
+  .experience-years {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    padding: 5px 0 35px;
+    margin-bottom: 0;
+    border: none !important;
+  }
+
+  .years-number {
+    color: #a476ff;
+    font-size: clamp(76px, 8vw, 105px);
+    line-height: 0.95;
+    font-weight: 700;
+    letter-spacing: -7px;
+    text-shadow: 0 0 35px #a476ff20;
+  }
+
+  .years-details {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .years-title {
+    color: #ededed;
+    font-size: clamp(17px, 1.7vw, 21px);
+    font-weight: 600;
+    letter-spacing: -0.4px;
+  }
+
+  .years-subtitle {
+    color: #929292;
+    font-size: 13px;
+    line-height: 1.6;
+    letter-spacing: 0.1px;
+  }
+
+  /* HIGHLIGHTS */
+
+  .highlights {
+    margin-top: 25px;
+    border-top: 1px solid #ffffff12;
+  }
+
+  .highlight-item {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 23px 5px 23px 0;
+    border-bottom: 1px solid #ffffff12;
+    transition:
+      padding 0.3s ease,
+      border-color 0.3s ease;
+  }
+
+  .highlight-item:hover {
+    padding-left: 9px;
+    border-bottom-color: #a476ff55;
+  }
+
+  .highlight-item h4 {
+    color: #dcdcdc;
+    font-size: clamp(16px, 1.5vw, 19px);
+    line-height: 1.45;
+    font-weight: 600;
+    letter-spacing: -0.35px;
+    margin: 0;
+    transition: color 0.3s ease;
+  }
+
+  .highlight-item:hover h4 {
+    color: #ffffff;
+  }
+
+  .highlight-arrow {
+    flex-shrink: 0;
+    color: #777777;
+    font-size: 18px;
+    transition:
+      color 0.3s ease,
+      transform 0.3s ease;
+  }
+
+  .highlight-item:hover .highlight-arrow {
+    color: #a476ff;
+    transform: translate(3px, -3px);
+  }
+
+  /* RIGHT COLUMN */
+
+  .employment-column {
+    width: 100%;
+  }
+
+  .employment-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 37px;
+  }
+
+  .intro-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #a476ff;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    margin: 0;
+  }
+
+  .heading-dot {
+    width: 7px;
+    height: 7px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #a476ff;
+    box-shadow: 0 0 9px #a476ff70;
+  }
+
+  /* TIMELINE */
 
   .timeline {
     position: relative;
-    max-width: 850px;
+    width: 100%;
   }
 
   .timeline-item {
     position: relative;
     display: grid;
-    grid-template-columns: 24px 1fr;
-    column-gap: 25px;
-    padding-bottom: 48px;
+    grid-template-columns: 20px 1fr;
+    column-gap: 20px;
+    padding-bottom: 43px;
+  }
+
+  .timeline-item:last-child {
+    padding-bottom: 0;
   }
 
   .timeline-item:not(:last-child)::before {
     content: "";
     position: absolute;
-    left: 8px;
-    top: 19px;
+    left: 7px;
+    top: 17px;
     bottom: -1px;
     width: 1px;
     background: linear-gradient(
       to bottom,
-      rgba(164, 118, 255, 0.65),
-      rgba(164, 118, 255, 0.12)
+      rgba(164, 118, 255, 0.55),
+      rgba(164, 118, 255, 0.08)
     );
   }
 
   .timeline-marker {
     position: relative;
     z-index: 1;
-    width: 17px;
-    height: 17px;
+    width: 15px;
+    height: 15px;
     margin-top: 3px;
     border: 1.5px solid #a476ff;
     border-radius: 50%;
@@ -145,15 +356,16 @@ const experiences = [
   .period {
     color: #929292;
     font-size: 12px;
-    letter-spacing: 0.5px;
-    margin: 0 0 9px;
+    letter-spacing: 0.4px;
+    margin: 0 0 10px;
   }
 
-  .experience-content h3 {
+  .experience-content h4 {
     color: #ededed;
-    font-size: 23px;
+    font-size: 21px;
     font-weight: 600;
-    margin: 0 0 8px;
+    letter-spacing: -0.3px;
+    margin: 0 0 10px;
   }
 
   .company-row {
@@ -166,42 +378,144 @@ const experiences = [
 
   .company {
     color: #a476ff;
-    font-size: 16px;
+    font-size: 15px;
     font-weight: 600;
   }
 
   .work-type {
     color: #a5a5a5;
-    font-size: 11px;
+    font-size: 10px;
     border: 1px solid #353535;
     border-radius: 20px;
     padding: 4px 10px;
   }
 
   .description {
-    color: #a5a5a5;
-    font-size: 14px;
+    color: #999999;
+    font-size: 13px;
     line-height: 1.8;
-    max-width: 680px;
+    max-width: 480px;
     margin: 0;
   }
 
-  @media (max-width: 600px) {
-    .experience-section {
-      padding: 70px 0;
+  /* TABLET */
+
+  @media (max-width: 900px) {
+    .experience-layout {
+      grid-template-columns: 1fr 1fr;
+      gap: 35px;
+    }
+
+    .years-number {
+      font-size: 78px;
+    }
+
+    .years-title {
+      font-size: 17px;
+    }
+
+    .highlight-item h4 {
+      font-size: 16px;
     }
 
     .timeline-item {
-      column-gap: 16px;
-      padding-bottom: 38px;
+      column-gap: 15px;
     }
 
-    .experience-content h3 {
-      font-size: 20px;
+    .experience-content h4 {
+      font-size: 19px;
+    }
+  }
+
+  /* MOBILE */
+
+  @media (max-width: 700px) {
+    .experience-section {
+      padding: 75px 0;
     }
 
-    .company {
-      font-size: 15px;
+    .section-heading {
+      margin-bottom: 45px;
+    }
+
+    .experience-layout {
+      grid-template-columns: 1fr;
+      gap: 65px;
+    }
+
+    .experience-years {
+      gap: 20px;
+      padding-bottom: 28px;
+    }
+
+    .years-number {
+      font-size: 88px;
+    }
+
+    .years-title {
+      font-size: 19px;
+    }
+
+    .years-subtitle {
+      font-size: 13px;
+    }
+
+    .highlights {
+      margin-top: 22px;
+    }
+
+    .highlight-item {
+      padding: 22px 5px 22px 0;
+    }
+
+    .highlight-item h4 {
+      font-size: 18px;
+    }
+
+    .employment-heading {
+      margin-bottom: 30px;
+    }
+
+    .timeline-item {
+      padding-bottom: 35px;
+    }
+  }
+
+  @media (max-width: 400px) {
+    .experience-section {
+      padding: 65px 0;
+    }
+
+    .years-number {
+      font-size: 76px;
+    }
+
+    .years-title {
+      font-size: 17px;
+    }
+
+    .years-subtitle {
+      font-size: 12px;
+    }
+
+    .highlight-item h4 {
+      font-size: 16px;
+    }
+
+    .experience-content h4 {
+      font-size: 18px;
+    }
+
+    .timeline-item {
+      column-gap: 12px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .highlight-item,
+    .highlight-item h4,
+    .highlight-arrow {
+      transition: none;
     }
   }
 </style>

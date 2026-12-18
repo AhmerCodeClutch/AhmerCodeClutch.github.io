@@ -31,8 +31,8 @@ const projects: Project[] = [
   {
     title: "Prison Escape",
     image: `${import.meta.env.BASE_URL}images/prison-escape.png`,
-    link: "https://play.google.com/store/apps/details?id=com.fgl.prison.escape.sim&hl=en",
-    preview: "https://play.google.com/store/apps/details?id=com.fgl.prison.escape.sim&hl=en",
+    link: "https://play.google.com/store/apps/details?id=com.fgl.prison.escape.sim",
+    preview: "https://play.google.com/store/apps/details?id=com.fgl.prison.escape.sim",
     number: "03",
     description:
       "A 3D mobile simulation game built around prison escape gameplay, interactive environments and exploration.",
@@ -57,7 +57,6 @@ const projects: Project[] = [
 
     <!-- SECTION HEADER -->
     <div class="flex items-end justify-between gap-5 mb-9 md:mb-11">
-
       <div>
         <div class="flex items-center gap-2 mb-3">
           <span class="w-2 h-2 rounded-full bg-[#a476ff]"></span>
@@ -73,8 +72,6 @@ const projects: Project[] = [
 
       <!-- CAROUSEL CONTROLS -->
       <div class="flex items-center gap-2 shrink-0 pb-1">
-
-        <!-- PREVIOUS -->
         <button
           type="button"
           data-project-prev
@@ -87,7 +84,6 @@ const projects: Project[] = [
           </svg>
         </button>
 
-        <!-- AUTOPLAY TOGGLE -->
         <button
           type="button"
           data-project-toggle
@@ -95,18 +91,15 @@ const projects: Project[] = [
           aria-pressed="false"
           class="project-control project-toggle"
         >
-          <!-- PAUSE ICON -->
           <svg data-pause-icon xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
             <path d="M8 5h3v14H8zM15 5h3v14h-3z" />
           </svg>
 
-          <!-- PLAY ICON -->
           <svg data-play-icon xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="hidden">
             <path d="M7 4.75a.75.75 0 0 1 1.14-.64l11 7.25a.75.75 0 0 1 0 1.28l-11 7.25A.75.75 0 0 1 7 19.25z" />
           </svg>
         </button>
 
-        <!-- NEXT -->
         <button
           type="button"
           data-project-next
@@ -118,7 +111,6 @@ const projects: Project[] = [
             <path d="m12 5 7 7-7 7" />
           </svg>
         </button>
-
       </div>
     </div>
 
@@ -128,14 +120,11 @@ const projects: Project[] = [
       data-project-marquee
       aria-label="Project showcase"
     >
-
       <div class="project-track flex items-start w-max">
 
         <!-- ORIGINAL PROJECT CARDS -->
         {projects.map((project) => (
           <article class="project-card shrink-0 group">
-
-            <!-- IMAGE -->
             <a
               href={project.preview}
               target="_blank"
@@ -143,7 +132,6 @@ const projects: Project[] = [
               aria-label={`View ${project.title}`}
               class="project-image-link relative block overflow-hidden rounded-2xl border border-white/10 bg-[#17151c]"
             >
-
               <div class="absolute top-4 left-4 z-10 flex items-center gap-2 rounded-full border border-white/15 bg-black/55 backdrop-blur-md px-3 py-2">
                 <span class="text-[10px] font-semibold tracking-wider text-white">
                   {project.number}
@@ -164,19 +152,16 @@ const projects: Project[] = [
                 class="w-full aspect-[16/10] object-cover transition-transform duration-700 ease-out group-hover:scale-105"
               />
 
-              <div class="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent opacity-70 group-hover:opacity-100 transition-opacity duration-300"></div>
+              <div class="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent opacity-70 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"></div>
 
-              <div class="absolute bottom-4 right-4 size-11 rounded-full bg-[#a476ff] text-white flex items-center justify-center opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300 shadow-lg shadow-purple-950/30">
+              <div class="absolute bottom-4 right-4 size-11 rounded-full bg-[#a476ff] text-white flex items-center justify-center opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300 shadow-lg shadow-purple-950/30 pointer-events-none">
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="size-5">
                   <path d="M16.0037 9.41421L7.39712 18.0208L5.98291 16.6066L14.5895 8H7.00373V6H18.0037V17H16.0037V9.41421Z" />
                 </svg>
               </div>
-
             </a>
 
-            <!-- PROJECT DETAILS -->
             <div class="pt-5 px-1">
-
               <h3 class="text-lg md:text-xl font-semibold text-white tracking-tight group-hover:text-[#b995ff] transition-colors duration-300">
                 {project.title}
               </h3>
@@ -185,9 +170,7 @@ const projects: Project[] = [
                 {project.description}
               </p>
 
-              <!-- TECHNOLOGIES -->
               <div class="flex items-center gap-2 mt-4">
-
                 <span class="inline-flex items-center rounded-lg border border-[#a476ff]/35 bg-[#a476ff]/[0.07] px-3.5 py-1.5 text-[11px] font-medium tracking-wide text-[#c5aaff]">
                   Unity
                 </span>
@@ -195,18 +178,15 @@ const projects: Project[] = [
                 <span class="inline-flex items-center rounded-lg border border-white/15 bg-white/[0.035] px-3.5 py-1.5 text-[11px] font-medium tracking-wide text-white/70">
                   Android
                 </span>
-
               </div>
 
-              <!-- GOOGLE PLAY BUTTON -->
               <a
                 href={project.link}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="google-play-link mt-5"
+                class="google-play-link mt-5 relative z-10 pointer-events-auto"
                 aria-label={`View ${project.title} on Google Play`}
               >
-
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="size-[17px]">
                   <path d="M3.5 2.75c-.3.3-.5.8-.5 1.5v15.5c0 .7.2 1.2.5 1.5L12 13 3.5 2.75Zm9.5 9.25 2.5-2.5L5.3 2.8l7.7 9.2Zm0 0-7.7 9.2 10.2-6.7-2.5-2.5Zm3.2-3.2-2.4 2.4 2.4 2.4 3.1-1.9c1-.6 1-1.5 0-2.1l-3.1-1.8Z" />
                 </svg>
@@ -216,24 +196,22 @@ const projects: Project[] = [
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="size-4 ml-auto">
                   <path d="M7 17 17 7M7 7h10v10" />
                 </svg>
-
               </a>
-
             </div>
-
           </article>
         ))}
 
         <!-- DUPLICATES FOR SEAMLESS INFINITE LOOP -->
         {projects.map((project) => (
           <article class="project-card shrink-0 group" aria-hidden="true">
-
             <div class="project-image-link relative block overflow-hidden rounded-2xl border border-white/10 bg-[#17151c]">
               <div class="absolute top-4 left-4 z-10 flex items-center gap-2 rounded-full border border-white/15 bg-black/55 backdrop-blur-md px-3 py-2">
                 <span class="text-[10px] font-semibold tracking-wider text-white">
                   {project.number}
                 </span>
+
                 <span class="w-1 h-1 rounded-full bg-[#a476ff]"></span>
+
                 <span class="text-[10px] font-medium text-white/90">
                   {project.title}
                 </span>
@@ -261,6 +239,7 @@ const projects: Project[] = [
                 <span class="inline-flex items-center rounded-lg border border-[#a476ff]/35 bg-[#a476ff]/[0.07] px-3.5 py-1.5 text-[11px] font-medium tracking-wide text-[#c5aaff]">
                   Unity
                 </span>
+
                 <span class="inline-flex items-center rounded-lg border border-white/15 bg-white/[0.035] px-3.5 py-1.5 text-[11px] font-medium tracking-wide text-white/70">
                   Android
                 </span>
@@ -271,24 +250,43 @@ const projects: Project[] = [
                 <span class="ml-auto">↗</span>
               </div>
             </div>
-
           </article>
         ))}
-
       </div>
     </div>
 
     <!-- BOTTOM ACCENT -->
-    <div class="mt-10 pt-5 border-t border-white/10 flex items-center justify-between">
-      <span class="text-[10px] md:text-xs uppercase tracking-[0.2em] text-white/40">
-        Selected Development Work
-      </span>
+    <div class="project-bottom-accent">
 
-      <span class="text-[10px] md:text-xs tracking-widest text-[#a476ff]">
-        04 PROJECTS
-      </span>
+      <!-- TOP ANIMATED LINE -->
+      <div class="project-accent-line">
+        <span></span>
+      </div>
+
+      <!-- PLATFORMS AND EXPERIENCE BUTTON -->
+      <div class="project-bottom-content">
+        <div class="project-platforms">
+          <span>Android</span>
+          <span>PC</span>
+          <span>WebGL</span>
+        </div>
+
+        <a href="#experience" class="experience-link">
+          <span>View Experience</span>
+
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M7 17 17 7" />
+            <path d="M7 7h10v10" />
+          </svg>
+        </a>
+      </div>
+
+      <!-- BOTTOM ANIMATED LINE -->
+      <div class="project-accent-line project-accent-line-bottom">
+        <span></span>
+      </div>
+
     </div>
-
   </div>
 </section>
 
@@ -345,7 +343,8 @@ const projects: Project[] = [
   }
 
   .project-control:focus-visible,
-  .google-play-link:focus-visible {
+  .google-play-link:focus-visible,
+  .experience-link:focus-visible {
     outline: 2px solid #a476ff;
     outline-offset: 4px;
   }
@@ -366,6 +365,7 @@ const projects: Project[] = [
     letter-spacing: 0.025em;
     text-decoration: none;
     transition: all 0.3s ease;
+    cursor: pointer;
   }
 
   .google-play-link:hover {
@@ -373,6 +373,124 @@ const projects: Project[] = [
     background: #a476ff;
     border-color: #a476ff;
     box-shadow: 0 6px 24px rgba(164, 118, 255, 0.16);
+  }
+
+  /* BOTTOM ACCENT */
+
+  .project-bottom-accent {
+    /* SPACE BETWEEN PROJECT CAROUSEL AND FIRST LINE */
+    margin-top: 100px;
+    width: 100%;
+  }
+
+  .project-accent-line {
+    position: relative;
+    width: 100%;
+    height: 1px;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.09);
+  }
+
+  .project-accent-line span {
+    position: absolute;
+    top: 0;
+    left: -20%;
+    width: 20%;
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      #a476ff,
+      transparent
+    );
+    animation: projectAccentMove 5s linear infinite;
+  }
+
+  .project-accent-line-bottom span {
+    animation-delay: 2.5s;
+  }
+
+  @keyframes projectAccentMove {
+    from {
+      left: -20%;
+    }
+
+    to {
+      left: 100%;
+    }
+  }
+
+  /* PLATFORMS AND BUTTON */
+
+  .project-bottom-content {
+    min-height: 76px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 14px 0;
+  }
+
+  .project-platforms {
+    display: flex;
+    align-items: center;
+    gap: clamp(24px, 5vw, 65px);
+  }
+
+  .project-platforms span {
+    color: rgba(255, 255, 255, 0.48);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    transition: color 0.25s ease;
+  }
+
+  .project-platforms span:hover {
+    color: #b995ff;
+  }
+
+  .experience-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    flex-shrink: 0;
+    min-height: 42px;
+    padding: 0 17px;
+    border: 1px solid rgba(164, 118, 255, 0.35);
+    border-radius: 10px;
+    background: rgba(164, 118, 255, 0.07);
+    color: #c5aaff;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-decoration: none;
+    transition: all 0.3s ease;
+  }
+
+  .experience-link svg {
+    width: 16px;
+    height: 16px;
+    transition: transform 0.3s ease;
+  }
+
+  .experience-link:hover {
+    color: white;
+    background: #a476ff;
+    border-color: #a476ff;
+    box-shadow: 0 6px 24px rgba(164, 118, 255, 0.16);
+  }
+
+  .experience-link:hover svg {
+    transform: translate(2px, -2px);
+  }
+
+  /* REMOVE EXTRA BORDER ABOVE EXPERIENCE SECTION */
+
+  :global(#experience) {
+    border-top: none !important;
   }
 
   @media (max-width: 767px) {
@@ -394,14 +512,73 @@ const projects: Project[] = [
       width: 17px;
       height: 17px;
     }
+
+    .project-bottom-accent {
+      margin-top: 70px;
+    }
+
+    .project-bottom-content {
+      min-height: 68px;
+      gap: 12px;
+      padding: 12px 0;
+    }
+
+    .project-platforms {
+      gap: clamp(13px, 4vw, 25px);
+    }
+
+    .project-platforms span {
+      font-size: 9px;
+      letter-spacing: 0.1em;
+    }
+
+    .experience-link {
+      min-height: 38px;
+      gap: 6px;
+      padding: 0 10px;
+      font-size: 10px;
+    }
+
+    .experience-link svg {
+      width: 14px;
+      height: 14px;
+    }
+  }
+
+  @media (max-width: 380px) {
+    .project-bottom-content {
+      gap: 8px;
+    }
+
+    .project-platforms {
+      gap: 10px;
+    }
+
+    .project-platforms span {
+      font-size: 8px;
+      letter-spacing: 0.07em;
+    }
+
+    .experience-link {
+      padding: 0 8px;
+      font-size: 9px;
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {
     .project-track,
     .project-control,
-    .google-play-link {
+    .google-play-link,
+    .experience-link {
       will-change: auto;
       transition-duration: 0.01ms;
+    }
+
+    .project-accent-line span {
+      animation: none;
+      left: 0;
+      width: 100%;
+      opacity: 0.6;
     }
   }
 </style>
@@ -437,6 +614,8 @@ const projects: Project[] = [
     let previousTime = 0;
 
     let isPlaying = !reducedMotion.matches;
+    let isPointerOverMarquee = false;
+    let isFocusInsideMarquee = false;
     let targetPosition: number | null = null;
 
     const automaticSpeed = 35;
@@ -517,8 +696,11 @@ const projects: Project[] = [
               position + Math.sign(difference) * step
             );
           }
-        } else if (isPlaying) {
-          // Automatic movement: projects travel from right to left.
+        } else if (
+          isPlaying &&
+          !isPointerOverMarquee &&
+          !isFocusInsideMarquee
+        ) {
           position = normalizePosition(
             position + automaticSpeed * deltaTime
           );
@@ -531,18 +713,36 @@ const projects: Project[] = [
     }
 
     previousButton.addEventListener("click", () => {
-      // Move one project to the left.
-      moveByOneProject(1);
+      moveByOneProject(-1);
     });
 
     nextButton.addEventListener("click", () => {
-      // Move one project to the right.
-      moveByOneProject(-1);
+      moveByOneProject(1);
     });
 
     toggleButton.addEventListener("click", () => {
       isPlaying = !isPlaying;
       updateToggle();
+    });
+
+    marquee.addEventListener("pointerenter", () => {
+      isPointerOverMarquee = true;
+    });
+
+    marquee.addEventListener("pointerleave", () => {
+      isPointerOverMarquee = false;
+    });
+
+    marquee.addEventListener("focusin", () => {
+      isFocusInsideMarquee = true;
+    });
+
+    marquee.addEventListener("focusout", (event) => {
+      const nextTarget = event.relatedTarget as Node | null;
+
+      if (!nextTarget || !marquee!.contains(nextTarget)) {
+        isFocusInsideMarquee = false;
+      }
     });
 
     reducedMotion.addEventListener("change", (event) => {
